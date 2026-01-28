@@ -1,6 +1,7 @@
 package com.senai.pet.services;
 
 import com.senai.pet.DTO.PetDTO;
+import com.senai.pet.entity.Pet;
 import com.senai.pet.repository.PetRepository;
 import org.springframework.stereotype.Service;
 
@@ -14,9 +15,11 @@ public class PetService {
         this.petRepository = petRepository;
     }
 
-    public PetDTO mostrar(){
-
-        return
+    public String salvar (PetDTO dto){
+        Pet pet = new Pet(dto.getNome(),dto.getIdade()
+                ,dto.getPorte(),dto.getTipo(),dto.getRaca());
+        petRepository.save(pet);
+        return "Salvo com sucesso";
     }
 
 }
